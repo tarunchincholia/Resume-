@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarun Chincholia</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface2: #f0f0ee;
+  --border: rgba(0,0,0,0.08);
+  --text: #111111;
+  --muted: #888888;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --purple: #7c3aed;
+  --red: #dc2626;
+  --yellow: #ca8a04;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 100vh;
+  padding: 40px 24px 80px;
+}
+
+
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.header {
+  margin-bottom: 48px;
+  animation: fadeIn 0.6s ease both;
+}
+
+.breadcrumb {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb span { color: var(--green); }
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.cursor {
+  display: inline-block;
+  width: 4px;
+  height: clamp(32px, 5vw, 54px);
+  background: var(--green);
+  border-radius: 2px;
+  vertical-align: middle;
+  animation: blink 1.1s step-end infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.role-line {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.role-line .kw { color: var(--purple); }
+.role-line .str { color: var(--orange); }
+.role-line .fn  { color: var(--blue); }
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ctag {
+  font-size: 11.5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ctag .at { color: var(--green); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 36px 0;
+  position: relative;
+}
+.divider::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -10px;
+  left: 0;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--bg);
+  padding-right: 12px;
+}
+
+/* ── SECTION ── */
+section {
+  margin-bottom: 48px;
+  animation: fadeIn 0.6s ease both;
+}
+
+section:nth-child(1) { animation-delay: 0.05s }
+section:nth-child(2) { animation-delay: 0.1s }
+section:nth-child(3) { animation-delay: 0.15s }
+section:nth-child(4) { animation-delay: 0.2s }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+.sec-title {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-title::before { content: '//'; color: var(--green); font-size: 12px; }
+.sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── SUMMARY ── */
+.summary-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.8;
+}
+.summary-block .comment { color: var(--muted); font-style: italic; font-size: 12px; display: block; margin-bottom: 6px; }
+
+/* ── EDUCATION ── */
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  transition: border-color 0.2s;
+}
+.edu-card:hover { border-color: rgba(22,163,74,0.25); }
+
+.edu-degree {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.edu-school { font-size: 12px; color: var(--muted); }
+.edu-badge {
+  font-size: 11px;
+  background: rgba(22,163,74,0.08);
+  border: 1px solid rgba(22,163,74,0.2);
+  color: var(--green);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.skill-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+  cursor: default;
+}
+.skill-item:hover {
+  border-color: rgba(37,99,235,0.25);
+  background: var(--surface2);
+}
+.skill-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.skill-name { font-size: 12px; color: var(--text); }
+
+/* ── PROJECTS ── */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.project-card:hover {
+  border-color: rgba(37,99,235,0.2);
+  transform: translateX(4px);
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.project-card:hover::before { opacity: 1; }
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.project-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blue);
+  margin-bottom: 3px;
+}
+.project-type { font-size: 11px; color: var(--muted); }
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-tag {
+  font-size: 10.5px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-weight: 400;
+}
+.tech-tag.py  { background: rgba(234,88,12,0.08); color: var(--orange); border: 1px solid rgba(234,88,12,0.2); }
+.tech-tag.ml  { background: rgba(124,58,237,0.08); color: var(--purple); border: 1px solid rgba(124,58,237,0.2); }
+.tech-tag.web { background: rgba(37,99,235,0.08); color: var(--blue); border: 1px solid rgba(37,99,235,0.2); }
+.tech-tag.db  { background: rgba(202,138,4,0.08); color: var(--yellow); border: 1px solid rgba(202,138,4,0.2); }
+
+.project-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.project-bullets li {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.55;
+}
+.project-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 11px;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="breadcrumb">
+      <span>~/resume</span> / tarun_chincholia.json
+    </div>
+
+    <div class="name-row">
+      <h1>Tarun Chincholia<span class="cursor"></span></h1>
+    </div>
+
+    <p class="role-line">
+      <span class="kw">const</span> role = <span class="str">"Fresher · Data Science & AI"</span> &nbsp;|&nbsp;
+      <span class="fn">seeking</span>(<span class="str">"first opportunity"</span>)
+    </p>
+
+    <div class="contact-row">
+      <div class="ctag"><span class="at">@</span> tarunchincholia@gmail.com</div>
+      <div class="ctag"><span class="at">#</span> +91 7977678065</div>
+      <div class="ctag"><span class="at">~</span> Mumbai, India</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <section>
+    <div class="sec-title">about</div>
+    <div class="summary-block">
+      <span class="comment">/* who i am */</span>
+      BCA graduate passionate about machine learning, NLP, and generative AI. I build things — from PDF extraction pipelines and LLM-powered tools to web apps with real-world utility. Currently looking for my first full-time role in data science or AI engineering.
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="sec-title">education</div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">Mulund College of Commerce, Mumbai · 2026</div>
+      </div>
+      <div class="edu-badge">Fresher · 2026</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="sec-title">skills</div>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot" style="background:#ea580c"></div><span class="skill-name">Python</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:#888888"></div><span class="skill-name">C Programming</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:#7c3aed"></div><span class="skill-name">Natural Language Processing</span></div>
+      <div class="skill-item"><div class="skill-dot" style="background:#7c3aed"></div><span class="skill-name">Machine Learning</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="sec-title">projects</div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <div class="project-name">AI Resume Analyzer &amp; Job Matcher</div>
+            <div class="project-type">Personal Project · Python · AI/ML</div>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag py">Python</span>
+            <span class="tech-tag ml">Groq AI</span>
+            <span class="tech-tag ml">scikit-learn</span>
+            <span class="tech-tag py">Streamlit</span>
+            <span class="tech-tag ml">NLP</span>
+          </div>
+        </div>
+        <ul class="project-bullets">
+          <li>Built a resume-job matcher using TF-IDF + Cosine Similarity with skill gap analysis across 80+ tech keywords.</li>
+          <li>Integrated Groq LLM API (Llama 3.3) to auto-generate tailored resume suggestions and professional summaries.</li>
+          <li>Developed a PDF text extraction pipeline with pdfplumber and regex-based section detection (Education, Experience, Skills).</li>
+          <li>Built a complete NLP preprocessing pipeline — tokenization, stopword removal, vectorization — without external NLP libraries.</li>
+          <li>Created an interactive Streamlit UI with keyword highlighting, dual-job comparison, and downloadable reports.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <div class="project-name">Attendance Management System</div>
+            <div class="project-type">Academic Project · Full Stack Web</div>
+          </div>
+          <div class="tech-stack">
+            <span class="tech-tag web">PHP</span>
+            <span class="tech-tag db">MySQL</span>
+            <span class="tech-tag web">HTML/CSS</span>
+            <span class="tech-tag web">JavaScript</span>
+          </div>
+        </div>
+        <ul class="project-bullets">
+          <li>Designed and built a full-stack web app to automate student attendance tracking.</li>
+          <li>Backend in PHP + MySQL for storing, querying, and retrieving attendance records.</li>
+          <li>Features include student login/auth, teacher-side attendance marking, and PDF report generation.</li>
+          <li>Responsive front-end interface designed for both desktop and mobile use.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-status">
+      <div class="footer-dot"></div>
+      Available for opportunities
+    </div>
+    <span>tarunchincholia@gmail.com · Mumbai, India · 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
